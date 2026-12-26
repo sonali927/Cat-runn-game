@@ -1,0 +1,91 @@
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;background:linear-gradient(rgba(79,195,247,.15),rgba(19,34,74,.55)),url(../assets/background/street.webp) center/cover fixed var(--navy);color:var(--navy);font-family:"Arial Rounded MT Bold",Nunito,"Trebuchet MS",sans-serif;text-align:center}
+.screen{margin:auto;width:min(420px,100%);padding:max(14px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;animation:pop .3s ease-out}
+h1{margin:0;font-size:clamp(3rem,15vw,4.4rem);line-height:.95;color:var(--gold);-webkit-text-stroke:8px var(--navy);paint-order:stroke fill;text-shadow:0 6px 0 var(--navy),0 12px 20px rgba(0,0,0,.35);transform:rotate(-3deg)}
+h1 span{color:var(--orange)}
+h2{margin:0;padding:10px;border-radius:18px;background:var(--navy);color:var(--gold);font-size:1.5rem}
+.hero{position:relative;height:clamp(120px,27vh,280px)}
+.hero img{height:100%;max-width:100%;object-fit:contain;transform-origin:50% 100%;animation:idle 2.8s ease-in-out infinite;filter:drop-shadow(0 8px 6px rgba(19,34,74,.35))}
+@keyframes idle{0%,100%{transform:scale(1.01,.99)}50%{transform:translateY(-4px) rotate(.8deg) scale(.995,1.008)}}
+.hero::after{content:"";position:absolute;bottom:-3px;left:50%;width:34%;height:10px;margin-left:-17%;border-radius:50%;background:rgba(19,34,74,.3);z-index:-1;animation:shadow 2.8s ease-in-out infinite}
+.hero{z-index:0}
+@keyframes shadow{50%{transform:scaleX(.88);opacity:.7}}
+.play{min-height:70px;font-size:1.8rem;border-radius:26px;letter-spacing:1px}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.modes .btn{flex-direction:column;justify-content:center;padding:6px 4px;font-size:15px}
+.stars{font-style:normal;font-size:14px;line-height:1;letter-spacing:1px;color:#e8720c;text-shadow:0 1px 0 #fff}
+.modes [aria-checked="true"]{background:linear-gradient(#ffe46b,#ffb800);transform:translateY(3px);box-shadow:0 2px 0 var(--navy)}
+.card{flex-direction:column;gap:2px;width:100%;padding:12px}
+.card small{font-weight:normal;font-size:13px}
+.gear{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;width:52px;padding:0;z-index:2}
+.note{margin:0;padding:6px;border-radius:12px;background:rgba(255,249,236,.92);font-size:13px}
+.switch[aria-pressed="true"]{background:linear-gradient(#6ddc6a,#2fae45)}
+@media (orientation:landscape) and (min-width:700px){
+  #home{width:min(860px,100%);display:grid;grid-template-columns:1fr 1fr;align-content:center;column-gap:30px}
+  #home>*{grid-column:2}
+  #home h1,#home .hero{grid-column:1;grid-row:1/span 3}
+  #home h1{grid-row:1}
+  #home .hero{grid-row:2/span 5;height:min(52vh,380px)}
+}
+#home .tiles{gap:10px}
+#home .tile{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:76px;padding:10px 8px;font-size:13px;line-height:1}
+#home .tile b{display:flex;align-items:center;justify-content:center;gap:8px;font-size:24px;line-height:28px;font-variant-numeric:tabular-nums;min-width:0}
+#home .tile img{width:26px;height:26px}
+#home .tile i{font-style:normal;font-size:21px}
+/* short landscape phones: everything on one screen */
+@media (orientation:landscape) and (max-height:520px){
+  .screen{gap:8px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .btn{min-height:44px}
+  h1{font-size:2.6rem}
+  h2{padding:4px;font-size:1.2rem}
+  .play{min-height:52px;font-size:1.4rem}
+  #home{width:min(760px,100%);display:grid;grid-template-columns:1fr 1.2fr;align-content:center;column-gap:20px;row-gap:8px;padding-right:70px}
+  #home>*{grid-column:2}
+  #home h1{grid-column:1;grid-row:1}
+  #home .hero{grid-column:1;grid-row:2/span 5;height:min(56vh,240px)}
+  #home .tile{min-height:52px;padding:4px;gap:2px}
+  #home #last{font-size:11px;padding:2px}
+  #levels,#settings{width:min(640px,100%)}
+  #cards{display:flex;gap:8px}
+  #settings{display:grid;grid-template-columns:1fr 1fr}
+  #settings h2,#settings .note{grid-column:1/-1}
+}
+/* How to play: swipes on touch screens, keys elsewhere */
+.howto{padding:6px 8px 8px;border:3px solid var(--navy);border-radius:18px;background:var(--cream);box-shadow:0 5px 0 var(--navy)}
+.howto h3{margin:0 0 6px;font-size:14px;letter-spacing:1px}
+.howto ul{display:flex;gap:6px;margin:0;padding:0;list-style:none}
+.howto li{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.15;font-size:12px}
+.howto b{display:flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 6px;border-radius:10px;background:var(--navy);color:var(--gold)}
+.howto svg{width:22px;height:22px;fill:currentColor}
+.howto kbd{font:bold 15px sans-serif}
+.howto .touch{display:none}
+@media (pointer:coarse){.howto .touch{display:flex}.howto .keys{display:none}}
+/* make room on short portrait phones */
+@media (orientation:portrait) and (max-height:760px){
+  #home{gap:9px}
+  #home h1{font-size:clamp(2.6rem,13vw,3.4rem)}
+  #home .hero{height:clamp(84px,17vh,150px)}
+  #home .play{min-height:56px;font-size:1.5rem}
+  #home .btn:not(.play){min-height:46px}
+  #home .tile{min-height:56px;padding:6px}
+  #home #last{padding:3px;font-size:11px}
+}
+@media (orientation:portrait) and (max-height:600px){
+  #home{gap:7px;padding-top:8px;padding-bottom:10px}
+  #home .hero{height:70px}
+  #home h1{font-size:2.4rem}
+  #home .tile{min-height:44px;gap:2px}
+  .howto span{display:block}
+}
+/* short landscape: the card sits under the cat, in the left column */
+@media (orientation:landscape) and (max-height:520px){
+  #home .howto{grid-column:1;grid-row:5/span 3;align-self:end;padding:3px 6px 5px}
+  #home .hero{grid-row:2/span 3;height:min(34vh,200px)}
+  .howto h3{margin-bottom:2px;font-size:12px}
+  .howto li{font-size:10px;gap:1px}
+  .howto b{height:22px}
+}
+/* with Resume showing, short phones need a slightly smaller cat */
+@media (orientation:portrait) and (max-height:660px){#home .hero{height:92px}}
+@media (orientation:portrait) and (max-height:600px){#home .hero{height:64px}}

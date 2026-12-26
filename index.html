@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAT RUNN</title>
+<link rel="icon" href="assets/collectibles/coin.webp">
+<link rel="stylesheet" href="styles/theme.css">
+<link rel="stylesheet" href="styles/menu.css">
+<script async id="poki-sdk" src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
+</head>
+<body>
+<a class="btn gear" href="#settings" aria-label="Settings"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#13224a" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="7"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4 4l3 3M17 17l3 3M20 4l-3 3M7 17l-3 3"/></svg></a>
+<main class="screen" id="home">
+  <h1>CAT <span>RUNN</span></h1>
+  <div class="hero"><img src="assets/character/mascot.webp" alt="Winking orange cat in a blue outfit"></div>
+  <button id="resume" class="btn blue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Resume Game</button>
+  <button id="start" class="btn orange play">PLAY NOW</button>
+  <div class="row modes" role="radiogroup" aria-label="Difficulty"></div>
+  <div class="tiles"><div class="tile">Best score<b><i aria-hidden="true">🏆</i><span id="best">0</span></b></div><div class="tile">Total coins<b><img src="assets/collectibles/coin.webp" alt=""><span id="total">0</span></b></div></div>
+  <section class="howto" aria-labelledby="howto"><h3 id="howto">HOW TO PLAY</h3>
+    <ul class="touch"><li><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12l6-6v4h8V6l6 6-6 6v-4H8v4z"/></svg></b><strong>Swipe Left / Right</strong><span>Change lanes</span></li><li><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 8h-4.5v12h-5V10H5z"/></svg></b><strong>Swipe Up</strong><span>Jump</span></li><li><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></b><strong>Tap Pause</strong><span>Pause the game</span></li></ul>
+    <ul class="keys"><li><b><kbd>← →</kbd></b><strong>A / D or arrows</strong><span>Change lanes</span></li><li><b><kbd>↑</kbd></b><strong>W, Up or Space</strong><span>Jump</span></li><li><b><kbd>P</kbd></b><strong>P or Esc</strong><span>Pause the game</span></li></ul>
+  </section>
+  <a class="btn" href="#levels">Compare modes</a>
+  <p class="note" id="last"></p>
+</main>
+<main class="screen" id="levels" hidden>
+  <h2>Choose difficulty</h2>
+  <div class="modes" id="cards" role="radiogroup" aria-label="Difficulty"></div>
+  <button class="btn orange play" id="playLevel">PLAY NOW</button>
+  <a class="btn" href="#home">Back</a>
+</main>
+<main class="screen" id="settings" hidden>
+  <h2>Settings</h2>
+  <button id="sound" class="btn switch"></button>
+  <button id="music" class="btn switch"></button>
+  <p class="note">Your choices are saved.</p>
+  <button id="export" class="btn">Export scores</button>
+  <button id="reset" class="btn">Reset scores</button>
+  <a class="btn blue" href="#home">Back</a>
+</main>
+<script src="js/poki.js"></script>
+<script src="js/preload.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>

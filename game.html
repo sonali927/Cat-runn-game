@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>CAT RUNN – Run</title>
+<link rel="icon" href="assets/collectibles/coin.webp">
+<link rel="stylesheet" href="styles/theme.css">
+<link rel="stylesheet" href="styles/game.css">
+<script async id="poki-sdk" src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
+</head>
+<body>
+<canvas id="game" aria-label="Three-lane street runner"></canvas>
+<button id="pause" aria-label="Pause"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+<div id="paused" class="panel" hidden role="dialog"><h2>Paused</h2><button id="unpause"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Resume</button><button id="end"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>End Run</button><a href="index.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 9h-3v9h-5v-6h-4v6H5v-9H2z"/></svg>Return to Menu</a></div>
+<div id="over" class="panel" hidden role="dialog"><h2>Game Over</h2><div id="final"></div><button id="again"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Play Again</button><a href="index.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 9h-3v9h-5v-6h-4v6H5v-9H2z"/></svg>Return to Menu</a></div>
+<script src="js/poki.js"></script>
+<script src="js/preload.js"></script>
+<script src="js/cat-animation.js"></script>
+<div id="goal" class="panel" hidden role="dialog" aria-labelledby="gt"><img src="assets/character/mascot.webp" alt=""><h2 id="gt">Goal complete!</h2><div id="summary"></div>
+<button id="continue"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Continue Endless</button><button id="replay">Replay Mode</button><a href="index.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 9h-3v9h-5v-6h-4v6H5v-9H2z"/></svg>Return to Menu</a></div>
+<script src="js/rules.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
